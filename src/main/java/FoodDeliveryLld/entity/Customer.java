@@ -22,7 +22,8 @@ public class Customer extends User {
     @Override
     public void onUpdate(Order order){
         System.out.printf("---------Notification for Customer %s-------\n", getName());
-        System.out.printf("--Order %s is now %s.\n-------\n", order.getId());
+        System.out.printf("  Order %s is now %s.\n", order.getId(), order.getStatus());
+        System.out.println("-------------------------------------\n");
 
 
     }

@@ -26,8 +26,8 @@ public class DeliveryAgent extends User {
     }
     @Override
     public void onUpdate(Order order){
-        System.out.printf("---------Notification for DeliveryAgent %s-------\n", getName());
-        System.out.printf("--Order %s is now %s.\n-------\n", order.getId());
-        System.out.println("---------------------------------------------------\n");
+        System.out.printf("--- Notification for Delivery Agent %s ---\n", getName());
+        System.out.printf("  Order %s update: Status is %s.\n", order.getId(), order.getStatus());
+        System.out.println("-------------------------------------------\n");
     }
 }

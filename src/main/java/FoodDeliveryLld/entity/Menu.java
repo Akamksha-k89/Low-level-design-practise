@@ -7,7 +7,7 @@ public class Menu {
     private final Map<String,MenuItem> items = new HashMap<>();
 
     public void addItem(MenuItem item){
-        items.put(item.getName(), item);
+        items.put(item.getId(), item);
     }
 
     public MenuItem getItem(String name){

@@ -34,11 +34,9 @@ public class Restaurant implements OrderObserver {
         return menu;
     }
 
-    @Override
-    public void onUpdate(Order order) {
-        System.out.printf("---------Notification for Restaurant %s-------\n", getName());
-        System.out.printf("---------Order %s has been updated to %s. \n-------\n",order.getId() );
-        System.out.printf("---------Notification for Restaurant %s-------\n", getName());
-
+    @Override public void onUpdate(Order order) {
+        System.out.printf("--- Notification for Restaurant %s ---\n", getName());
+        System.out.printf("  Order %s has been updated to %s.\n", order.getId(), order.getStatus());
+        System.out.println("---------------------------------------\n");
     }
 }

@@ -43,17 +43,17 @@ public class FoodDeliveryService {
     // --- Registration ---
     public Customer registerCustomer(String name, String phone, Address address) {
         Customer customer = new Customer(name, phone, address);
-        customers.put(name, customer);
+        customers.put(customer.getId(), customer);
         return customer;
     }
     public Restaurant registerRestaurant(String name, Address address) {
         Restaurant restaurant = new Restaurant(name, address);
-        restaurants.put(name, restaurant);
+        restaurants.put(restaurant.getId(), restaurant);
         return restaurant;
     }
     public DeliveryAgent registerDeliveryAgent(String name, String phone, Address address) {
         DeliveryAgent deliveryAgent = new DeliveryAgent(name, phone, address);
-        deliveryAgents.put(name, deliveryAgent);
+        deliveryAgents.put(deliveryAgent.getId(), deliveryAgent);
         return deliveryAgent;
     }
     public Order placeOrder(String customerId, String restaurantId, List<OrderItem> items) {

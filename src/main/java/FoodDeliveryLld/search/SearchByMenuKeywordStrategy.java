@@ -12,9 +12,11 @@ public class SearchByMenuKeywordStrategy implements RestaurantSearchStrategy {
     }
     @Override
     public List<Restaurant> filter(List<Restaurant> allRestaurants) {
+        String lowerKeyword = keyword.toLowerCase().trim();
         return allRestaurants.stream()
                 .filter(r -> r.getMenu().getItems().values().stream()
-                        .anyMatch(item -> item.getName().toLowerCase().contains(keyword)))
+                        .anyMatch(item -> item.getName() != null &&
+                                item.getName().toLowerCase().contains(lowerKeyword)))
                 .collect(Collectors.toList());
     }
 }
